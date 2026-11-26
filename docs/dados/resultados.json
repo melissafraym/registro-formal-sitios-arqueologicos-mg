@@ -1,0 +1,347 @@
+{
+ "total": 2635,
+ "registro": 1361,
+ "lote2019": 1152,
+ "casos_verificar": 105,
+ "municipios_com_sitios": 332,
+ "altitude": {
+  "mediana": 774,
+  "min": 86,
+  "max": 1608,
+  "n": 2633
+ },
+ "h3": {
+  "pct_lote": 5.2,
+  "pct_fora": 87.7,
+  "or": 0.01,
+  "n_lote": 1152,
+  "n_fora": 1483
+ },
+ "h1": [
+  {
+   "var": "Período",
+   "n_sim": 51,
+   "sim": 98.0,
+   "nao": 0.9,
+   "or": 3499.73
+  },
+  {
+   "var": "Polígono",
+   "n_sim": 219,
+   "sim": 9.1,
+   "nao": 4.3,
+   "or": 2.27
+  }
+ ],
+ "h2": {
+  "or_mg": 1.18,
+  "faixas": [
+   {
+    "faixa": "< 500 m",
+    "n": 73,
+    "pct": 74.0
+   },
+   {
+    "faixa": "500–800 m",
+    "n": 748,
+    "pct": 88.6
+   },
+   {
+    "faixa": "800–1.100 m",
+    "n": 459,
+    "pct": 85.4
+   },
+   {
+    "faixa": "> 1.100 m",
+    "n": 201,
+    "pct": 95.0
+   }
+  ],
+  "municipios": [
+   {
+    "municipio": "Alvorada de Minas",
+    "n": 28,
+    "or": 0.05
+   },
+   {
+    "municipio": "Matozinhos",
+    "n": 35,
+    "or": 0.14
+   },
+   {
+    "municipio": "Mariana",
+    "n": 44,
+    "or": 0.29
+   },
+   {
+    "municipio": "Conceição do Mato Dentro",
+    "n": 56,
+    "or": 0.45
+   },
+   {
+    "municipio": "Pains",
+    "n": 31,
+    "or": 0.6
+   },
+   {
+    "municipio": "Brumadinho",
+    "n": 55,
+    "or": 1.02
+   },
+   {
+    "municipio": "Prudente de Morais",
+    "n": 23,
+    "or": 1.29
+   },
+   {
+    "municipio": "Gouveia",
+    "n": 27,
+    "or": 3.73
+   },
+   {
+    "municipio": "Pedro Leopoldo",
+    "n": 31,
+    "or": 6.11
+   },
+   {
+    "municipio": "Montes Claros",
+    "n": 31,
+    "or": 8.04
+   },
+   {
+    "municipio": "Ouro Preto",
+    "n": 71,
+    "or": 9.13
+   },
+   {
+    "municipio": "Diamantina",
+    "n": 26,
+    "or": 17.0
+   }
+  ]
+ },
+ "top_municipios": [
+  {
+   "municipio": "Buenópolis",
+   "n": 43,
+   "pct": 2.3,
+   "pct_lote": 97.7
+  },
+  {
+   "municipio": "Grão Mogol",
+   "n": 29,
+   "pct": 3.4,
+   "pct_lote": 93.1
+  },
+  {
+   "municipio": "Lassance",
+   "n": 42,
+   "pct": 7.1,
+   "pct_lote": 92.9
+  },
+  {
+   "municipio": "Itamarandiba",
+   "n": 27,
+   "pct": 11.1,
+   "pct_lote": 74.1
+  },
+  {
+   "municipio": "Jequitaí",
+   "n": 35,
+   "pct": 11.4,
+   "pct_lote": 68.6
+  },
+  {
+   "municipio": "Unaí",
+   "n": 50,
+   "pct": 14.0,
+   "pct_lote": 86.0
+  },
+  {
+   "municipio": "Ituiutaba",
+   "n": 25,
+   "pct": 16.0,
+   "pct_lote": 84.0
+  },
+  {
+   "municipio": "Prata",
+   "n": 20,
+   "pct": 20.0,
+   "pct_lote": 80.0
+  },
+  {
+   "municipio": "Itacarambi",
+   "n": 31,
+   "pct": 25.8,
+   "pct_lote": 71.0
+  },
+  {
+   "municipio": "Diamantina",
+   "n": 92,
+   "pct": 28.3,
+   "pct_lote": 71.7
+  },
+  {
+   "municipio": "Moeda",
+   "n": 24,
+   "pct": 29.2,
+   "pct_lote": 83.3
+  },
+  {
+   "municipio": "Jeceaba",
+   "n": 30,
+   "pct": 33.3,
+   "pct_lote": 80.0
+  },
+  {
+   "municipio": "Araxá",
+   "n": 42,
+   "pct": 35.7,
+   "pct_lote": 21.4
+  },
+  {
+   "municipio": "Januária",
+   "n": 55,
+   "pct": 43.6,
+   "pct_lote": 49.1
+  },
+  {
+   "municipio": "Santana do Riacho",
+   "n": 25,
+   "pct": 48.0,
+   "pct_lote": 44.0
+  },
+  {
+   "municipio": "Itabirito",
+   "n": 53,
+   "pct": 50.9,
+   "pct_lote": 52.8
+  },
+  {
+   "municipio": "Lagoa Santa",
+   "n": 23,
+   "pct": 52.2,
+   "pct_lote": 30.4
+  },
+  {
+   "municipio": "Nova Lima",
+   "n": 23,
+   "pct": 56.5,
+   "pct_lote": 52.2
+  },
+  {
+   "municipio": "Pains",
+   "n": 52,
+   "pct": 59.6,
+   "pct_lote": 40.4
+  },
+  {
+   "municipio": "Gouveia",
+   "n": 35,
+   "pct": 60.0,
+   "pct_lote": 22.9
+  },
+  {
+   "municipio": "Belo Vale",
+   "n": 26,
+   "pct": 61.5,
+   "pct_lote": 65.4
+  },
+  {
+   "municipio": "Cássia",
+   "n": 25,
+   "pct": 68.0,
+   "pct_lote": 0.0
+  },
+  {
+   "municipio": "Brumadinho",
+   "n": 108,
+   "pct": 68.5,
+   "pct_lote": 49.1
+  },
+  {
+   "municipio": "Serro",
+   "n": 47,
+   "pct": 72.3,
+   "pct_lote": 25.5
+  },
+  {
+   "municipio": "Conceição do Mato Dentro",
+   "n": 71,
+   "pct": 76.1,
+   "pct_lote": 21.1
+  },
+  {
+   "municipio": "Montes Claros",
+   "n": 38,
+   "pct": 76.3,
+   "pct_lote": 18.4
+  },
+  {
+   "municipio": "Alvorada de Minas",
+   "n": 36,
+   "pct": 77.8,
+   "pct_lote": 22.2
+  },
+  {
+   "municipio": "Mariana",
+   "n": 57,
+   "pct": 78.9,
+   "pct_lote": 22.8
+  },
+  {
+   "municipio": "Ouro Preto",
+   "n": 82,
+   "pct": 84.1,
+   "pct_lote": 13.4
+  },
+  {
+   "municipio": "Pedro Leopoldo",
+   "n": 34,
+   "pct": 85.3,
+   "pct_lote": 8.8
+  },
+  {
+   "municipio": "Ibiá",
+   "n": 20,
+   "pct": 90.0,
+   "pct_lote": 10.0
+  },
+  {
+   "municipio": "Doresópolis",
+   "n": 23,
+   "pct": 91.3,
+   "pct_lote": 17.4
+  },
+  {
+   "municipio": "Juvenília",
+   "n": 26,
+   "pct": 92.3,
+   "pct_lote": 7.7
+  },
+  {
+   "municipio": "Congonhas",
+   "n": 33,
+   "pct": 93.9,
+   "pct_lote": 0.0
+  },
+  {
+   "municipio": "Francisco Dumont",
+   "n": 29,
+   "pct": 96.6,
+   "pct_lote": 3.4
+  },
+  {
+   "municipio": "Matozinhos",
+   "n": 36,
+   "pct": 97.2,
+   "pct_lote": 2.8
+  },
+  {
+   "municipio": "Prudente de Morais",
+   "n": 23,
+   "pct": 100.0,
+   "pct_lote": 0.0
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registro Arqueológico em Minas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!--
+  COMO EDITAR
+  - Título: dentro de <header>.
+  - Cada leitura (Visão geral, H1, H2, H3) é um bloco <article class="leitura">.
+    O botão com o mesmo data-leitura abre o bloco e ajusta o mapa:
+      data-metrica  = n | pct_reg | pct_lote | pct_ficha | casos
+      data-lote     = todos | lote | fora
+      data-altitude = todos | a1 (< 500 m) | a2 (500–800 m) | a3 (800–1.100 m) | a4 (> 1.100 m) | sem
+      data-ficha    = todos | completa | incompleta
+      data-periodo  = todos | pre | hist | ambos | sem | outro
+      data-ano      = todos | 2019 | 2020 | ...   (ano de cadastro no SICG)
+      data-grafico  = h3 | h1 | h2faixas | h2mun | top | anos   (pode pôr mais de um, separados por espaço)
+  - Troque só o texto entre <h2>…</h2> e <p>…</p>.
+-->
+
+<!-- CAPA: busca de sítios. O texto do título e da frase de baixo pode ser editado à vontade. -->
+<section class="capa" aria-labelledby="capa-titulo">
+  <div class="capa-in">
+    <p class="sobretitulo">Cadastro do IPHAN (SICG) · Minas Gerais</p>
+    <h1 id="capa-titulo">Busca dos sítios arqueológicos de Minas Gerais</h1>
+    <p class="capa-sub"><span data-kpi="total">2.635</span> sítios. Procure pelo nome, pela cidade ou pelo período.
+      Nenhum sítio aparece como ponto: o mapa mostra só o município.</p>
+    <form class="capa-form" id="capa-form" autocomplete="off">
+      <label><span>Nome do sítio</span><input id="capa-nome" type="search" placeholder="ex.: Lapa"></label>
+      <label><span>Cidade</span><input id="capa-cidade" type="search" list="lista-cidades" placeholder="ex.: Diamantina"></label>
+      <label><span>Período</span><select id="capa-periodo">
+        <option value="todos">Todos</option>
+        <option value="pre">Pré-colonial</option>
+        <option value="hist">Histórico</option>
+        <option value="ambos">Pré-colonial e Histórico</option>
+        <option value="sem">Sem classificação</option>
+        <option value="outro">Outros</option>
+      </select></label>
+      <button type="submit" class="bt-capa">Ver no mapa</button>
+      <datalist id="lista-cidades"></datalist>
+    </form>
+    <p class="capa-conta" id="capa-conta" aria-live="polite"></p>
+    <ul class="capa-lista" id="capa-lista"></ul>
+    <a class="capa-descer" href="#pergunta">Ou desça para a pergunta da pesquisa ↓</a>
+  </div>
+</section>
+
+<header class="topo" id="pergunta">
+  <div class="topo-in">
+    <div class="titulo">
+      <p class="sobretitulo">Capstone · FTL Brasil Space Tech 2026</p>
+      <h1>O que acompanha o <em>registro formal</em> dos sítios arqueológicos de Minas Gerais?</h1>
+    </div>
+    <dl class="kpis">
+      <div><dt>sítios no cadastro do IPHAN</dt><dd data-kpi="total">2.635</dd></div>
+      <div><dt>com registro formal</dt><dd data-kpi="registro">1.361</dd></div>
+      <div><dt>do lote de 10/05/2019</dt><dd data-kpi="lote2019">1.152</dd></div>
+      <div><dt>casos a verificar</dt><dd data-kpi="casos_verificar">105</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="app" id="painel">
+  <aside class="lateral" id="lateral">
+
+    <section class="bloco">
+      <h2 class="rotulo">Pintar o mapa por</h2>
+      <div class="opcoes" data-chave="metrica">
+        <button type="button" data-valor="n">Nº de sítios</button>
+        <button type="button" data-valor="pct_reg">% com registro</button>
+        <button type="button" data-valor="pct_lote">% do lote 2019</button>
+        <button type="button" data-valor="pct_ficha">% ficha completa</button>
+        <button type="button" data-valor="casos">Casos a verificar</button>
+      </div>
+      <button type="button" id="bt-casos" class="destaque" aria-pressed="true">
+        <i class="bola" aria-hidden="true"></i>
+        <span>Destacar os <b id="n-casos">105</b> casos a verificar</span>
+        <small>sítios com ficha completa e sem registro, somados por área</small>
+      </button>
+    </section>
+
+    <section class="bloco">
+      <h2 class="rotulo">Filtrar sítios</h2>
+      <p class="filtro-nome">Origem do cadastro</p>
+      <div class="opcoes" data-chave="lote">
+        <button type="button" data-valor="todos">Todos</button>
+        <button type="button" data-valor="lote">Lote 2019</button>
+        <button type="button" data-valor="fora">Fora do lote</button>
+      </div>
+      <p class="filtro-nome">Período (campo do IPHAN)</p>
+      <div class="opcoes" data-chave="periodo">
+        <button type="button" data-valor="todos">Todos</button>
+        <button type="button" data-valor="pre">Pré-colonial</button>
+        <button type="button" data-valor="hist">Histórico</button>
+        <button type="button" data-valor="ambos">Os dois</button>
+        <button type="button" data-valor="sem">Sem classificação</button>
+        <button type="button" data-valor="outro">Outros</button>
+      </div>
+      <p class="filtro-nome">Altitude <span class="dado">(mediana <span data-kpi="mediana">774</span> m)</span></p>
+      <div class="opcoes" data-chave="altitude">
+        <button type="button" data-valor="todos">Todas</button>
+        <button type="button" data-valor="a1">&lt; 500 m</button>
+        <button type="button" data-valor="a2">500–800 m</button>
+        <button type="button" data-valor="a3">800–1.100 m</button>
+        <button type="button" data-valor="a4">&gt; 1.100 m</button>
+        <button type="button" data-valor="sem">Sem dado</button>
+      </div>
+      <label class="filtro-nome" for="sel-ano">Ano de cadastro no SICG</label>
+      <select id="sel-ano" class="sel"></select>
+      <p class="filtro-nome">Ficha (período e polígono)</p>
+      <div class="opcoes" data-chave="ficha">
+        <button type="button" data-valor="todos">Todas</button>
+        <button type="button" data-valor="completa">Completa</button>
+        <button type="button" data-valor="incompleta">Incompleta</button>
+      </div>
+      <p class="contagem" id="contagem"></p>
+    </section>
+
+    <section class="bloco">
+      <h2 class="rotulo">Leituras</h2>
+      <div class="abas" role="tablist" aria-label="Leituras">
+        <button type="button" role="tab" data-leitura="geral" aria-selected="true">Visão geral</button>
+        <button type="button" role="tab" data-leitura="h1" aria-selected="false">H1 · Ficha</button>
+        <button type="button" role="tab" data-leitura="h2" aria-selected="false">H2 · Altitude</button>
+        <button type="button" role="tab" data-leitura="h3" aria-selected="false">H3 · Origem</button>
+      </div>
+
+      <article class="leitura" id="leitura-geral" data-metrica="pct_reg" data-lote="todos" data-altitude="todos" data-ficha="todos">
+        <h2>Só metade tem registro formal</h2>
+        <p>Dos 2.635 sítios de Minas no cadastro do IPHAN (SICG), 52% têm um ato de proteção registrado. O mapa mostra
+          essa porcentagem por região. Aproxime para descer de escala: regiões intermediárias, regiões imediatas e municípios.</p>
+        <p class="nota">Nenhum sítio aparece como ponto. A localização exata de sítios arqueológicos é sensível, por isso
+          tudo é mostrado somado.</p>
+      </article>
+
+      <article class="leitura" id="leitura-h1" hidden data-metrica="pct_reg" data-lote="lote" data-altitude="todos" data-ficha="completa" data-grafico="h1">
+        <h2>Dentro do lote, a ficha faz diferença</h2>
+        <p>Entre os 1.152 sítios do lote de 2019, o registro formal é raro. Dos 51 que têm período informado, 98% têm
+          registro, contra 0,9% dos demais. Dos 219 que têm polígono, 9,1% têm registro, contra 4,3% dos que não têm.
+          O polígono ajuda, mas o registro continua raro.</p>
+        <div class="grafico" data-grafico-alvo></div>
+      </article>
+
+      <article class="leitura" id="leitura-h2" hidden data-metrica="pct_reg" data-lote="fora" data-altitude="todos" data-ficha="todos" data-grafico="h2faixas h2mun">
+        <h2>A altitude não aponta para um lado só</h2>
+        <p>Fora do lote, sítios mais altos têm um pouco mais de registro em Minas inteira (razão de chances
+          <b data-kpi="or_mg">1,18</b>). Mas dentro de cada município a razão vai de 0,05 a 17, nos dois sentidos.</p>
+        <div class="grafico" data-grafico-alvo></div>
+      </article>
+
+      <article class="leitura" id="leitura-h3" hidden data-metrica="pct_lote" data-lote="todos" data-altitude="todos" data-ficha="todos" data-grafico="h3 anos top">
+        <h2>Um único dia: 10 de maio de 2019</h2>
+        <p><b data-kpi="lote2019">1.152</b> sítios entraram no SICG nessa data e quase nenhum tem registro. O mapa mostra
+          o peso do lote em cada lugar. Hipótese: migração do antigo CNSA, a confirmar com o IPHAN.</p>
+        <p class="nota">Na linha do tempo, os cadastros de 2025 e 2026 também têm menos registro: pode ser o tempo de
+          espera entre o cadastro e o registro.</p>
+        <div class="grafico" data-grafico-alvo></div>
+      </article>
+    </section>
+
+    <details class="bloco metodo">
+      <summary>Dados e método</summary>
+      <ul>
+        <li><b>Sítios:</b> IPHAN, SICG, compilado por Vitor George em
+          <a href="https://github.com/vgeorge/iphan-sicg-br">github.com/vgeorge/iphan-sicg-br</a>.</li>
+        <li><b>Registro formal:</b> campo <code>protecoes</code> preenchido. <b>Ficha completa:</b> período (diferente de
+          “Sem classificação” e “Sítio”) e polígono.</li>
+        <li><b>Agregação:</b> cada sítio entra no município informado na ficha do IPHAN (os 2.635). Municípios somam em
+          regiões imediatas e intermediárias (IBGE).</li>
+        <li><b>Altitude:</b> Copernicus DEM GLO-30, no ponto de cada sítio. Na ficha do sítio aparece só a faixa,
+          nunca o valor exato nem a coordenada.</li>
+        <li><b>Período:</b> “Outros” junta Histórico e indígena, Pós-contato, De contato e “Sítio”.</li>
+        <li><b>Código IPHAN:</b> a ficha do sítio mostra o código, para consulta no SICG. O site não tem link direto
+          para o SICG porque lá aparece a localização exata.</li>
+        <li><b>Razão de chances:</b> tabela 2×2 com correção de Haldane (+0,5).</li>
+      </ul>
+    </details>
+  </aside>
+
+  <div class="palco" aria-label="Mapa">
+    <div id="mapa"></div>
+    <div class="lado-mapa">
+      <div class="busca-linha">
+        <div class="busca">
+          <input id="busca" type="search" placeholder="Buscar município ou sítio" autocomplete="off"
+                 aria-label="Buscar município, região ou sítio" aria-controls="busca-lista">
+          <ul id="busca-lista" role="listbox" hidden></ul>
+        </div>
+        <button type="button" id="bt-filtros" class="chip voltar" aria-expanded="true" aria-controls="lateral" title="Esconde ou mostra a coluna de filtros e leituras">Esconder filtros</button>
+        <button type="button" id="bt-voltar" class="chip voltar" title="Volta para Minas inteira e limpa os filtros">Voltar para Minas</button>
+      </div>
+      <p class="clique" id="clique">Clique num lugar do mapa para ver a ficha.</p>
+      <div class="ficha" id="ficha" hidden></div>
+    </div>
+    <div class="legenda-mapa">
+      <div class="painel-linha">
+        <span class="nivel" id="nivel">Região intermediária</span>
+      </div>
+      <p class="metrica-atual" id="metrica-atual"></p>
+      <div class="legenda" id="legenda"></div>
+    </div>
+    <div class="dica" id="dica" hidden></div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
