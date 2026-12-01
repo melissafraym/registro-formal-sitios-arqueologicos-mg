@@ -35,6 +35,9 @@ Um achado orienta tudo: **1.152 sítios (44%) têm a mesma data de cadastro, 10/
 reúne 43% dos sítios do Brasil, o que sugere uma carga em massa, provavelmente a migração do antigo CNSA para o SICG
 (hipótese, sem documento oficial que a confirme).
 
+**Fundamentação** 
+O uso de SIG na arqueologia brasileira consolidou-se tanto em mapeamentos regionais quanto em modelos preditivos de ocorrência de sítios. Hissa e Isnardis (2022), ao mapear os sítios pré-coloniais de Minas Gerais a partir dos cadastros oficiais, evidenciam lacunas e heterogeneidade no preenchimento das fichas, problema do qual este trabalho parte. Fonseca (2018) alerta que a distribuição conhecida dos sítios reflete o viés de amostragem das pesquisas, e Merencio (2020) recomenda cautela com modelos preditivos que tomam esses dados como retrato da ocupação. Por isso, em vez de prever onde há sítios, o projeto analisa o próprio cadastro, para entender o que acompanha o registro formal.
+
 ### Resultados
 
 | | Comparação | % com registro | Razão de chances | Leitura |
