@@ -1,0 +1,11 @@
+# Bibliotecas usadas nos cadernos (o Google Colab já traz quase todas)
+pandas
+pyarrow
+numpy
+geopandas
+shapely
+pystac-client
+rasterio
+plotly
+folium
+matplotlib
