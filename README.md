@@ -7,8 +7,10 @@ Projeto final do Future Tech Leaders Brasil, Space Tech Bootcamp 2026.
 
 Mapa web que mostra, por município, quais sítios arqueológicos de Minas Gerais têm **registro formal** no cadastro do IPHAN
 (SICG) e o que acompanha esse registro: o preenchimento da ficha, o lugar ou a origem do cadastro. Interface em português do Brasil.
+
 **Nenhuma coordenada de sítio é publicada:** o site mostra somas por município e região e, para cada sítio, apenas o que a
 ficha do IPHAN já traz (nome, município, período e código), sem link para o SICG, que exibe a localização exata.
+
 **Dados:** o cadastro de sítios do IPHAN/SICG vem já compilado no repositório [iphan-sicg-br](https://github.com/vgeorge/iphan-sicg-br),
 de vgeorge (arquivo `data/sites.parquet`, commit `10d0393`). Desse repositório usa-se apenas o arquivo de dados em parquet; todo o processamento e o site são deste projeto de autoria própria.
 
@@ -250,7 +252,7 @@ def taxa(dados, grupo):
     return (dados.groupby(grupo)['registro'].mean() * 100).round(1)
 ```
 
-**Treinamento (`hipóteses`).** Não se aplica: não há treino, teste, validação nem hiperparâmetros. Os únicos parâmetros
+**Treinamento (`hipóteses`).** Não se aplica, pois não há treino, teste, validação nem hiperparâmetros. Os únicos parâmetros
 são da pesquisa e estão explícitos no código: a data do lote, as faixas de altitude, o corte na mediana e o mínimo de 20
 sítios por município.
 
